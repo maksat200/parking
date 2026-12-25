@@ -183,8 +183,3 @@ To run an automatic demo on your configured database:
 ```
  
 It creates a separate `demo_*` schema and prints its name. To see the demo data in the app, set `PARKING_SCHEMA` to that name before starting the server.
- 
-## Scope
- 
-ParkFlow is an educational project meant to run locally. It has no staff login and isn't connected to any bank.
- 
