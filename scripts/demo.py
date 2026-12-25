@@ -24,7 +24,7 @@ print(
     s["reservations"][0]["status"],
     "Оплата:",
     s["reservations"][0]["amount_cents"] / 100,
-    "руб.",
+    "сом.",
 )
 print("Отчёт:", s["report"])
 print("Для просмотра в интерфейсе задайте PARKING_SCHEMA=" + schema)

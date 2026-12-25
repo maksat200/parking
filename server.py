@@ -40,7 +40,7 @@ class Handler(BaseHTTPRequestHandler):
                         "Автомобиль",
                         "Въезд UTC",
                         "Оплата UTC",
-                        "Сумма, руб.",
+                        "Сумма, сом.",
                         "Способ",
                     ]
                 )

@@ -91,13 +91,13 @@ PostgreSQL uses `EXCLUDE USING gist` with `btree_gist` and `int8range` to reject
 
 ### Cost and payments
 
-Time is stored as Unix seconds and money as integer kopecks. The server calculates the actual cost from entry to payment, using the rate saved on the reservation. The result is rounded up to the nearest kopeck.
+Time is stored as Unix seconds and money as integer tyiyn (1/100 of a Kyrgyz som). The server calculates the actual cost from entry to payment, using the rate saved on the reservation. The result is rounded up to the nearest tyiyn.
 
 ```text
-cost_kopecks = ceil(elapsed_seconds * hourly_rate_kopecks / 3600)
+cost_tyiyn = ceil(elapsed_seconds * hourly_rate_tyiyn / 3600)
 ```
 
-At 180 RUB per hour, 30 minutes cost 90 RUB. Payment stops the cost clock. The space remains occupied until exit. Payment and status changes are committed together in a PostgreSQL transaction. A payment is an accounting record and does not charge a bank card.
+At 180 som per hour, 30 minutes cost 90 som. Payment stops the cost clock. The space remains occupied until exit. Payment and status changes are committed together in a PostgreSQL transaction. A payment is an accounting record and does not charge a bank card.
 
 ### SQL examples
 

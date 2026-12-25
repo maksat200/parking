@@ -1,7 +1,7 @@
 let state=null,page='overview',filter='all',action=null,offset=0,toastTimer;
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=c=>(Number(c||0)/100).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₽';
+const money=c=>(Number(c||0)/100).toLocaleString('ru-KG',{minimumFractionDigits:2,maximumFractionDigits:2})+' сом';
 const date=t=>t==null?'—':new Date(t*1000).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
 const local=t=>{let d=new Date(t*1000);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)};
 const now=()=>Math.floor(Date.now()/1000+offset);
@@ -104,7 +104,7 @@ function showDialog(a,opt={}){
  action=a;let html='',title='',submit='Сохранить';
  if(a==='user'){title='Новый клиент';html=field('name','Имя')+field('email','Email','email')}
  if(a==='vehicle'){title='Новый автомобиль';html=select('user_id','Владелец',state.users.map(u=>[u.id,u.name+' · '+u.email]))+field('plate','Госномер')+field('model','Модель')+(state.users.length?'':'<p class="hint">Сначала добавьте клиента в разделе «Клиенты».</p>')}
- if(a==='zone'){title='Новая зона';html=field('name','Название')+field('rate','Тариф, ₽ за час','number','150','min="0.01" step="0.01"')}
+ if(a==='zone'){title='Новая зона';html=field('name','Название')+field('rate','Тариф, сом за час','number','150','min="0.01" step="0.01"')}
  if(a==='space'){title='Новое место';html=select('zone_id','Зона',state.zones.map(z=>[z.id,z.name]))+field('code','Код места')}
  if(a==='reserve'){
   title='Новое бронирование';submit='Создать бронь';let t=now();
